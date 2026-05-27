@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Política de Privacidade — YT Music Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --border: #272727;
+      --accent: #ff3e3e;
+      --accent2: #ff8c42;
+      --text: #e8e8e8;
+      --muted: #888;
+      --heading: #ffffff;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,62,62,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,62,62,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+
+    .header {
+      margin-bottom: 56px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,62,62,0.1);
+      border: 1px solid rgba(255,62,62,0.25);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--heading);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .subtitle strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .highlight {
+      display: flex;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(255,62,62,0.08), rgba(255,140,66,0.05));
+      border: 1px solid rgba(255,62,62,0.2);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+    }
+
+    .highlight-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .highlight p {
+      font-size: 0.97rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .highlight p strong {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      color: var(--heading);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 3px;
+      height: 1.1em;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2));
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: var(--text);
+      font-size: 0.97rem;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 12px;
+    }
+
+    ul li {
+      padding: 9px 0 9px 22px;
+      position: relative;
+      font-size: 0.97rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-family: monospace;
+      vertical-align: middle;
+    }
+
+    .no-collect-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .no-collect-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .no-collect-item::before {
+      content: '✕';
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      .no-collect-grid { grid-template-columns: 1fr; }
+    }
+
+    .footer {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 520px) {
+      .footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header class="header">
+    <div class="badge">Política de Privacidade</div>
+    <h1>YT Music Tracker</h1>
+    <p class="subtitle">
+      Extensão para Google Chrome &nbsp;·&nbsp;
+      Última atualização: <strong>27 de maio de 2025</strong>
+    </p>
+  </header>
+
+  <div class="highlight">
+    <div class="highlight-icon">🔒</div>
+    <p>
+      <strong>Resumo em uma linha:</strong> o YT Music Tracker não coleta, transmite
+      nem compartilha nenhum dado pessoal ou de uso. Tudo fica gravado exclusivamente
+      no <strong>IndexedDB do seu próprio navegador</strong> e nunca sai de lá.
+    </p>
+  </div>
+
+  <section>
+    <h2>1. O que a extensão monitora</h2>
+    <p>
+      O YT Music Tracker detecta automaticamente o que está tocando nas abas
+      abertas de <span class="tag">music.youtube.com</span> e <span class="tag">open.spotify.com</span>
+      e contabiliza o tempo de escuta em tempo real. As informações capturadas são:
+    </p>
+    <ul>
+      <li>Título da música em reprodução</li>
+      <li>Nome do artista e álbum</li>
+      <li>Duração da faixa e tempo efetivamente escutado</li>
+      <li>Estado de reprodução (tocando, pausado, ignorado)</li>
+      <li>Plataforma de origem (YouTube Music ou Spotify)</li>
+      <li>Carimbo de data e hora local da sessão</li>
+    </ul>
+    <p>
+      Skips e sessões com menos de 5 segundos não são contabilizados. Pausas longas
+      encerram a sessão automaticamente, evitando que o tempo ocioso infle as
+      estatísticas.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Onde os dados ficam armazenados</h2>
+    <p>
+      Todas as informações são gravadas exclusivamente no
+      <strong>IndexedDB do navegador</strong> do próprio usuário, no seu dispositivo
+      local. A extensão utiliza a versão 2 do banco interno, com migração automática
+      a partir de versões anteriores.
+    </p>
+    <p>
+      Não há nenhum servidor, nenhuma nuvem e nenhuma sincronização externa. Os dados
+      existem apenas enquanto a extensão estiver instalada — ao desinstalar, tudo é
+      removido junto.
+    </p>
+  </section>
+
+  <section>
+    <h2>3. O que não coletamos</h2>
+    <p>A extensão não coleta, não acessa e não transmite nenhum dos itens abaixo:</p>
+    <div class="no-collect-grid">
+      <div class="no-collect-item">Dados de identidade ou login</div>
+      <div class="no-collect-item">Endereço de IP</div>
+      <div class="no-collect-item">Histórico de navegação geral</div>
+      <div class="no-collect-item">Cookies ou sessões de conta</div>
+      <div class="no-collect-item">Localização geográfica</div>
+      <div class="no-collect-item">Informações do dispositivo</div>
+      <div class="no-collect-item">Analytics ou telemetria</div>
+      <div class="no-collect-item">Dados de outras abas ou sites</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Compartilhamento de dados</h2>
+    <p>
+      <strong>Nenhum dado é compartilhado com terceiros, jamais.</strong>
+      A extensão não realiza nenhuma chamada de rede com dados do usuário.
+      Não há integração com serviços de publicidade, rastreamento, análise ou
+      qualquer plataforma externa.
+    </p>
+  </section>
+
+  <section>
+    <h2>5. Funcionalidades que processam dados localmente</h2>
+    <p>
+      As funcionalidades a seguir operam inteiramente no navegador do usuário,
+      sem nenhuma transmissão de dados:
+    </p>
+    <ul>
+      <li><strong>Dashboard e popup</strong> — estatísticas de período (hoje, 7, 30, 90 dias ou histórico completo), top músicas e artistas, heatmap de 365 dias e timeline dos últimos 50 plays</li>
+      <li><strong>Recap semanal e mensal exportável</strong> — imagem gerada diretamente no navegador via canvas, sem upload para nenhum servidor</li>
+      <li><strong>Export em JSON</strong> — gerado localmente para backup ou análise externa pelo próprio usuário</li>
+      <li><strong>Zerar histórico</strong> — apaga todos os dados do IndexedDB local a pedido do usuário</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Permissões solicitadas</h2>
+    <p>
+      A extensão solicita apenas as permissões estritamente necessárias ao seu
+      funcionamento. Nenhuma delas é utilizada para coleta de dados pessoais:
+    </p>
+    <ul>
+      <li><span class="tag">host_permissions: music.youtube.com</span> — capturar metadados da faixa em reprodução no YouTube Music</li>
+      <li><span class="tag">host_permissions: open.spotify.com</span> — capturar metadados via Media Session API no Spotify</li>
+      <li><span class="tag">storage / IndexedDB</span> — gravar e ler o histórico musical localmente no navegador</li>
+    </ul>
+    <p>A extensão não solicita acesso a outras abas, outros domínios ou qualquer permissão de rede.</p>
+  </section>
+
+  <section>
+    <h2>7. Controle total pelo usuário</h2>
+    <p>O usuário tem controle absoluto sobre seus dados:</p>
+    <ul>
+      <li>Pode exportar todo o histórico em JSON a qualquer momento</li>
+      <li>Pode apagar todo o histórico pelo botão disponível na extensão</li>
+      <li>Ao desinstalar a extensão, todos os dados são removidos automaticamente pelo navegador</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Dados de menores</h2>
+    <p>
+      Esta extensão não é direcionada a crianças menores de 13 anos. Como não há
+      coleta ou transmissão de dados pessoais de nenhum tipo, não existe risco
+      associado ao uso por esse público, mas a extensão não foi desenvolvida com
+      esse público em mente.
+    </p>
+  </section>
+
+  <section>
+    <h2>9. Alterações nesta política</h2>
+    <p>
+      Eventuais alterações serão publicadas nesta mesma página com a data de
+      atualização revisada. Como a extensão não coleta dados de contato, não há
+      como notificar usuários diretamente — recomendamos acompanhar as notas de
+      versão na Chrome Web Store.
+    </p>
+  </section>
+
+  <section>
+    <h2>10. Contato</h2>
+    <p>
+      Dúvidas ou solicitações relacionadas a esta política podem ser enviadas por
+      meio da página da extensão na Chrome Web Store ou pelo repositório público
+      do projeto no GitHub.
+    </p>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 YT Music Tracker. Todos os direitos reservados.</p>
+    <p>Disponível na <a href="https://chromewebstore.google.com/detail/hhbbihmcdbinehofpbpokdfjjcdlcjom" target="_blank">Chrome Web Store</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
